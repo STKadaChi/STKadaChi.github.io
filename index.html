@@ -13,16 +13,14 @@
     --accent:#ff6b4a; --blue:#4a7bff; --teal:#3b87a0;
     --text:#e8e8f0; --muted:#a9acc0;
   }
-  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);
        font-family:'Pixelify Sans',ui-monospace,Consolas,monospace;line-height:1.55;font-size:17px}
   .wrap{max-width:900px;margin:0 auto;padding:14px}
 
-  /* top navigation bar */
   nav{display:flex;justify-content:space-between;align-items:center;
       background:#1a1d2b;border:3px solid var(--dark);box-shadow:0 0 0 2px var(--line);
       padding:10px 16px}
-  .nav-right{display:flex;gap:12px}
+  .nav-left{display:flex;gap:12px}
   .navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;
           width:68px;height:68px;background:#12141d;border:2px solid var(--line);
           color:var(--text);text-decoration:none;font-size:13px}
@@ -30,15 +28,13 @@
   .navbtn:hover{border-color:var(--teal);color:#fff}
   .navbtn.active{border-color:var(--accent)}
 
-  /* panels and banners */
   .panel{background:var(--panel);border:3px dashed var(--line);padding:20px;margin:14px 0}
   .banner{background:var(--teal);text-align:center;font-size:28px;font-weight:600;
-          padding:8px;margin-top:14px;scroll-margin-top:14px}
+          padding:8px;margin-top:14px}
   h1{margin:0 0 6px;font-size:36px}
   .quote{color:var(--muted);margin:0 0 12px}
   p{margin:0 0 14px}
 
-  /* pixel-style buttons */
   .btn{display:block;margin:10px 0;padding:12px 14px;background:var(--accent);color:#fff;
        text-decoration:none;font-weight:600;text-align:center;
        border-bottom:4px solid rgba(0,0,0,.35)}
@@ -50,7 +46,9 @@
   .links a:hover{border-color:var(--teal)}
   .links span{color:var(--muted)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
-    body[data-tab="home"] .t-download, body[data-tab="home"] .t-links,
+
+  /* tabs: only the chosen section shows */
+  body[data-tab="home"] .t-download, body[data-tab="home"] .t-links,
   body[data-tab="download"] .t-home, body[data-tab="download"] .t-links,
   body[data-tab="links"] .t-home, body[data-tab="links"] .t-download {display:none}
 </style>
@@ -59,15 +57,14 @@
 <div class="wrap">
 
   <nav>
-    <div class="nav-right">
+    <div class="nav-left">
       <a class="navbtn active" href="#home"><i>&#8962;</i>home</a>
       <a class="navbtn" href="#links"><i>&#10022;</i>links</a>
     </div>
-    <a class="navbtn" href="#download">
-      <i>&#8595;</i>download</a>
+    <a class="navbtn" href="#download"><i>&#8595;</i>download</a>
   </nav>
 
-  	<section class="panel t-home">
+  <section class="panel t-home">
     <h1>STKadaChi</h1>
     <p class="quote">Extremely introvert | Not AI</p>
     <p>I do 18+ stuff ツ Passionate about scenery and lighting.</p>
@@ -81,8 +78,8 @@
     <a class="btn alt" href="https://www.patreon.com/STKadaChi">Become a patron</a>
   </section>
 
- <div class="banner t-links">Links</div>
- <section class="panel links t-links">
+  <div class="banner t-links">Links</div>
+  <section class="panel links t-links">
     <a href="https://www.patreon.com/STKadaChi">Patreon <span>/STKadaChi</span></a>
     <a href="https://x.com/STK4daChi">Twitter / X <span>@STK4daChi</span></a>
     <a href="https://www.youtube.com/@STKadaChi">Youtube <span>STKadaChi</span></a>
@@ -91,7 +88,8 @@
 
   <footer>&copy; STKadaChi</footer>
 </div>
-  <script>
+
+<script>
   function showTab(){
     var t = location.hash.replace('#','');
     if(!['home','download','links'].includes(t)) t = 'home';
