@@ -253,9 +253,95 @@
   @media (max-width:1319px){
     .bgimg::after{background:rgba(235,235,234,.7)}
   }
+    /* ===== loading screen ===== */
+  .loader{display:none;position:fixed;inset:0;z-index:200;flex-direction:column}
+  body.loading .loader{display:flex;animation:ldsafe 0s linear 10s forwards}
+  @keyframes ldsafe{to{opacity:0;visibility:hidden}}
+  .ld-top{flex:1;background:var(--yellow);transition:transform .75s cubic-bezier(.77,0,.18,1)}
+  .ld-bot{height:104px;background:#fff;position:relative;overflow:hidden;
+          transition:transform .75s cubic-bezier(.77,0,.18,1) .08s}
+  .ld-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);
+           display:flex;align-items:center;justify-content:flex-end;overflow:hidden;white-space:nowrap}
+  .ld-group{display:flex;align-items:center;gap:16px;padding:0 22px 0 24px;flex:none}
+  .ld-chev{display:flex;gap:6px}
+  .ld-chev i{display:block;width:46px;height:52px;background:#fff;
+             clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,55% 50%)}
+  .ld-num{font:900 64px/1 'Archivo',system-ui,sans-serif;color:#fff;letter-spacing:-.02em;
+          font-variant-numeric:tabular-nums;min-width:3.3ch;text-align:left}
+  .ld-hatch{position:absolute;right:24px;top:18px;width:120px;height:18px;
+            background:repeating-linear-gradient(135deg,var(--yellow) 0 2px,transparent 2px 6px)}
+  .loader.done .ld-top{transform:translateY(-100%)}
+  .loader.done .ld-bot{transform:translateY(100%)}
+
+  /* real yellow bar wipes in from the left after loading */
+  .yellowbar{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1) .25s}
+  body.loading .yellowbar{clip-path:inset(0 100% 0 0);transition:none}
+
+  @media (max-width:720px){
+    .ld-bot{height:70px}
+    .ld-chev i{width:28px;height:34px}
+    .ld-num{font-size:40px}
+    .ld-hatch{width:70px;height:12px;top:12px;right:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ld-top,.ld-bot,.yellowbar{transition-duration:.01s;transition-delay:0s}
+  }
 </style>
 </head>
 <body data-tab="home">
+  <div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-top"></div>
+  <div class="ld-bot">
+    <div class="ld-fill" id="ldfill">
+      <div class="ld-group">
+        <div class="ld-chev"><i></i><i></i><i></i><i></i></div>
+        <span class="ld-num" id="ldnum">0%</span>
+      </div>
+    </div>
+    <div class="ld-hatch"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var ASSETS = ['bg.png','profile.jpg'];   // files to wait for (match your real file names)
+  var MIN = 900, MAX = 7000;               // minimum / maximum time on screen (ms)
+  var b = document.body, L = document.getElementById('loader'),
+      fill = document.getElementById('ldfill'), num = document.getElementById('ldnum');
+  b.classList.add('loading');
+
+  var start = Date.now(), p = 0, ready = false, done = false, jobs = [];
+  jobs.push(new Promise(function(r){
+    if(document.readyState === 'complete') r(); else window.addEventListener('load', r);
+  }));
+  if(document.fonts && document.fonts.ready) jobs.push(document.fonts.ready);
+  ASSETS.forEach(function(src){
+    jobs.push(new Promise(function(r){ var i = new Image(); i.onload = i.onerror = r; i.src = src; }));
+  });
+  Promise.all(jobs).then(function(){ ready = true; });
+  setTimeout(function(){ ready = true; }, MAX);
+
+  function finish(){
+    if(done) return; done = true;
+    fill.style.width = '100%'; num.textContent = '100%';
+    setTimeout(function(){
+      L.classList.add('done');
+      b.classList.remove('loading');
+      setTimeout(function(){ L.remove(); }, 1500);
+    }, 400);
+  }
+  function tick(){
+    if(done) return;
+    var t = Date.now() - start;
+    var target = (ready && t >= MIN) ? 100 : Math.min(90 * (1 - Math.exp(-t / 1300)), 90);
+    p += (target - p) * 0.1;
+    if(target === 100 && p > 99.4){ finish(); return; }
+    fill.style.width = p + '%';
+    num.textContent = Math.round(p) + '%';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
   <div class="bgimg" aria-hidden="true"></div>
 <div class="sheet">
 
