@@ -346,7 +346,7 @@
   <div class="s-tag"><span class="blink">&#9632;</span><span>ARCHIVE 01</span></div>
 
   <div>
-    <div class="brk"><i>[</i>001<i>]</i></div>
+    <div class="brk"><i>[</i><span id="brknum">001</span><i>]</i></div>
     <span class="proto">PROTOTYPE</span>
   </div>
 
@@ -419,8 +419,15 @@
 </script>
   <script>
   (function(){
-    var jp = {home:'ホーム', links:'リンク', download:'ダウンロード'}, el = document.getElementById('jp');
-    function s(){ var t = location.hash.replace('#',''); if(!jp[t]) t = 'home'; el.textContent = jp[t]; }
+    var jp  = {home:'ホーム', links:'リンク', download:'ダウンロード'};
+    var num = {home:'001', links:'002', download:'003'};
+    var jpEl = document.getElementById('jp'), numEl = document.getElementById('brknum');
+    function s(){
+      var t = location.hash.replace('#','');
+      if(!jp[t]) t = 'home';
+      if(jpEl) jpEl.textContent = jp[t];
+      if(numEl) numEl.textContent = num[t];
+    }
     window.addEventListener('hashchange', s); s();
   })();
 </script>
