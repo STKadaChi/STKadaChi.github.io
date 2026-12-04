@@ -243,51 +243,9 @@
   }
   @keyframes numflick{0%{opacity:0}30%{opacity:1}45%{opacity:.2}100%{opacity:1}}
   #brknum{display:inline-block;animation:numflick .5s steps(1) both}
-    :root{
-    --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.011' numOctaves='5' seed='11'/%3E%3CfeColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='1000' height='600' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* ===== grayscale glitch background ===== */
-  .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#d6d6d9}
-  .bgfx .cl{position:absolute;inset:-4%;background:var(--noise) 0 0/100% 100%;
-            filter:grayscale(1) contrast(1.05);animation:cldrift 60s ease-in-out infinite alternate}
-  .bgfx .veil{position:absolute;inset:0;
-       background:linear-gradient(90deg,rgba(235,235,234,.1),rgba(235,235,234,.88) 27%,rgba(235,235,234,.88) 73%,rgba(235,235,234,.1))}
-  .bgfx .sl{position:absolute;background:var(--noise) 0 0/100% 100%;filter:grayscale(1) contrast(1.4) brightness(1.05)}
-  .bgfx .s1{top:9%;height:5%;left:0;width:24%;background-size:150% 150%;background-position:30% 0;animation:gl1 7s steps(1) infinite}
-  .bgfx .s2{top:16%;height:3%;left:0;width:30%;background-size:170% 170%;background-position:80% 40%;animation:gl2 9s steps(1) infinite}
-  .bgfx .s3{top:46%;height:9%;left:0;width:22%;background-size:160% 160%;background-position:10% 70%;animation:gl3 11s steps(1) infinite}
-  .bgfx .s4{top:24%;height:7%;right:0;width:26%;background-size:150% 150%;background-position:70% 20%;animation:gl2 8s steps(1) infinite}
-  .bgfx .s5{top:60%;height:11%;right:0;width:24%;background-size:170% 170%;background-position:20% 90%;animation:gl1 10s steps(1) infinite}
-  .bgfx .line{position:absolute;top:31%;left:0;right:0;height:3px;background:rgba(255,255,255,.75)}
-  .bgfx .y1{position:absolute;top:6%;left:0;width:13%;height:12px;background:var(--yellow)}
-  .bgfx .y2{position:absolute;top:73%;right:0;width:19%;height:12px;background:var(--yellow)}
-  .bgfx .dash{position:absolute;top:78%;left:0;width:26%;height:10px;
-       background:repeating-linear-gradient(90deg,var(--yellow) 0 22px,transparent 22px 30px,var(--ink) 30px 40px,transparent 40px 52px)}
-
-  @keyframes cldrift{to{transform:translate(-3%,2%) scale(1.06)}}
-  @keyframes gl1{0%,90%,100%{transform:none}92%{transform:translateX(-18px)}94%{transform:translateX(26px)}96%{transform:translateX(-8px)}}
-  @keyframes gl2{0%,86%,100%{transform:none}88%{transform:translateX(22px)}91%{transform:translateX(-28px)}94%{transform:translateX(10px)}}
-  @keyframes gl3{0%,93%,100%{transform:none}95%{transform:translateX(-24px)}97%{transform:translateX(14px)}}
-
-  @media (max-width:1319px){
-    .bgfx .veil{background:rgba(235,235,234,.8)}
-    .bgfx .sl{opacity:.35}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .bgfx .cl,.bgfx .sl{animation:none}
-  }
 </style>
 </head>
 <body data-tab="home">
-  <div class="bgfx" aria-hidden="true">
-  <div class="cl"></div>
-  <div class="veil"></div>
-  <div class="sl s1"></div><div class="sl s2"></div><div class="sl s3"></div>
-  <div class="sl s4"></div><div class="sl s5"></div>
-  <div class="line"></div>
-  <div class="y1"></div><div class="y2"></div><div class="dash"></div>
-</div>
 <div class="sheet">
 
   <div class="topbar">
