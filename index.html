@@ -165,6 +165,71 @@
     body[data-tab] .t-home, body[data-tab] .t-links, body[data-tab] .t-download{animation:none}
     .bigword .in,.bigword .out{animation:none}
   }
+    /* ===== desktop-only side decoration ===== */
+  .side{display:none}
+  @keyframes sidein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes mer{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.12)}}
+  @keyframes blink{50%{opacity:.15}}
+
+  @media (min-width:1320px){
+    :root{--sw:min(240px,calc((100vw - 980px)/2 - 48px))}
+    .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:84px;bottom:320px;
+          width:var(--sw);z-index:0;overflow:hidden;pointer-events:none;color:var(--ink);
+          animation:sidein .8s ease both}
+    .side-l{left:24px}
+    .side-r{right:24px;align-items:flex-end;text-align:right}
+    .side svg{display:block;overflow:visible}
+
+    .s-tag{display:flex;justify-content:space-between;width:100%;border-top:2px solid var(--ink);
+           padding-top:6px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em}
+    .blink{animation:blink 1.4s steps(2) infinite}
+    .s-row{display:flex;gap:14px;align-items:flex-start;width:100%;height:170px}
+
+    .globe{flex:1 1 0;min-width:0;max-width:150px}
+    .globe svg{width:100%;height:auto}
+    .globe .m1,.globe .m2{transform-box:fill-box;transform-origin:center;animation:mer 5s ease-in-out infinite}
+    .globe .m2{animation-delay:-2.5s}
+
+    .vjp{writing-mode:vertical-rl;font:900 28px/1 'Yu Gothic','Hiragino Sans','Meiryo',sans-serif;
+         letter-spacing:.02em;height:170px;overflow:hidden;flex:none;white-space:nowrap}
+
+    .side .barcode{width:100%;height:60px}
+    .serial{font:400 10px 'JetBrains Mono',monospace;letter-spacing:.12em;margin-top:-6px}
+    .chevs{display:flex;gap:12px;align-items:center;width:100%}
+    .chevs svg{width:62px;flex:none}
+    .hatchbox{flex:1;height:34px;border:2px solid var(--ink);
+              background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 8px)}
+    .checker{width:100%;height:32px;
+             background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/16px 16px}
+
+    .brk{display:flex;align-items:center;gap:6px;font:700 30px 'JetBrains Mono',monospace;letter-spacing:.08em}
+    .brk i{font-style:normal;font-size:44px;font-weight:400}
+    .proto{display:inline-block;background:var(--ink);color:#fff;padding:3px 8px;
+           font:700 10px 'JetBrains Mono',monospace;letter-spacing:.2em}
+    .s-row.rev{flex-direction:row-reverse;height:140px}
+    .rings{flex:1 1 0;min-width:0;max-width:120px}
+    .rings svg{width:100%;height:auto}
+    .rings ellipse{transform-box:fill-box;transform-origin:center;animation:mer 6s ease-in-out infinite}
+    .rings ellipse:nth-child(2){animation-delay:-1s}
+    .rings ellipse:nth-child(3){animation-delay:-2s}
+    .rings ellipse:nth-child(4){animation-delay:-3s}
+    .rings ellipse:nth-child(5){animation-delay:-4s}
+    .sparks{display:flex;flex-direction:column;gap:14px;align-items:center;flex:none;width:44px}
+    .dots{width:100%;height:80px;background-image:radial-gradient(var(--ink) 2px,transparent 2.6px);
+          background-size:11px 11px;
+          -webkit-mask-image:linear-gradient(270deg,#000,transparent);
+          mask-image:linear-gradient(270deg,#000,transparent)}
+    .advis{border:3px solid var(--ink);background:#fff;padding:8px 12px;text-align:center;width:100%;max-width:210px}
+    .advis small{display:block;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.2em}
+    .advis b{display:block;font-size:26px;font-weight:900;line-height:1;text-transform:uppercase;
+             margin:6px 0;padding:6px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+    .shapes{width:130px}
+    .plusbox{width:100%}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .side,.blink,.globe .m1,.globe .m2,.rings ellipse{animation:none}
+  }
 </style>
 </head>
 <body data-tab="home">
@@ -237,6 +302,79 @@
 
 <div class="bigword" id="bigword" aria-hidden="true"></div>
 <div class="yellowbar" aria-hidden="true"><div class="chev"><i></i><i></i><i></i><i></i></div></div>
+  <aside class="side side-l" aria-hidden="true">
+  <div class="s-tag"><span>STK // SET</span><span>VOL.01</span></div>
+
+  <div class="s-row">
+    <div class="globe">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="50" cy="50" r="46"/>
+        <path d="M9 30H91M9 70H91M4 50H96M50 4V96"/>
+        <ellipse class="m1" cx="50" cy="50" rx="34" ry="46"/>
+        <ellipse class="m2" cx="50" cy="50" rx="34" ry="46"/>
+      </svg>
+    </div>
+    <div class="vjp" id="jp">ホーム</div>
+  </div>
+
+  <div class="barcode"></div>
+  <div class="serial">STK-0412-ARCHIVE</div>
+
+  <div class="chevs">
+    <svg viewBox="0 0 100 110" fill="currentColor">
+      <path d="M0 0H28L50 22L72 0H100L50 50Z"/>
+      <path d="M0 30H28L50 52L72 30H100L50 80Z"/>
+      <path d="M0 60H28L50 82L72 60H100L50 110Z"/>
+    </svg>
+    <div class="hatchbox"></div>
+  </div>
+
+  <div class="checker"></div>
+</aside>
+
+<aside class="side side-r" aria-hidden="true">
+  <div class="s-tag"><span class="blink">&#9632;</span><span>ARCHIVE 01</span></div>
+
+  <div>
+    <div class="brk"><i>[</i>001<i>]</i></div>
+    <span class="proto">PROTOTYPE</span>
+  </div>
+
+  <div class="s-row rev">
+    <div class="rings">
+      <svg viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="1.4">
+        <ellipse cx="50" cy="70" rx="44" ry="64"/>
+        <ellipse cx="50" cy="70" rx="36" ry="64"/>
+        <ellipse cx="50" cy="70" rx="28" ry="64"/>
+        <ellipse cx="50" cy="70" rx="20" ry="64"/>
+        <ellipse cx="50" cy="70" rx="12" ry="64"/>
+      </svg>
+    </div>
+    <div class="sparks">
+      <svg viewBox="0 0 100 100" width="44" fill="currentColor"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+      <svg viewBox="0 0 100 100" width="22" fill="currentColor"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+    </div>
+  </div>
+
+  <div class="dots"></div>
+
+  <div class="advis"><small>NOTICE</small><b>ADULTS<br>ONLY</b><small>18+ CONTENT</small></div>
+
+  <svg class="shapes" viewBox="0 0 130 26" fill="currentColor" stroke="currentColor">
+    <path d="M13 2L25 24H1Z" stroke="none"/>
+    <rect x="40" y="2" width="22" height="22" stroke="none"/>
+    <circle cx="84" cy="13" r="11" stroke="none"/>
+    <path d="M108 3L128 23M128 3L108 23" stroke-width="4" fill="none"/>
+  </svg>
+
+  <div class="plusbox">
+    <svg width="100%" height="56">
+      <defs><pattern id="pl" width="14" height="14" patternUnits="userSpaceOnUse">
+        <path d="M7 3V11M3 7H11" stroke="#141414" stroke-width="2"/></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#pl)"/>
+    </svg>
+  </div>
+</aside>
 
 <script>
   var bw = document.getElementById('bigword');
@@ -268,6 +406,13 @@
     d.toLocaleString('en',{month:'short'}).toUpperCase() + ' ' + d.getFullYear();
   window.addEventListener('hashchange', showTab);
   showTab();
+</script>
+  <script>
+  (function(){
+    var jp = {home:'ホーム', links:'リンク', download:'ダウンロード'}, el = document.getElementById('jp');
+    function s(){ var t = location.hash.replace('#',''); if(!jp[t]) t = 'home'; el.textContent = jp[t]; }
+    window.addEventListener('hashchange', s); s();
+  })();
 </script>
 </body>
 </html>
