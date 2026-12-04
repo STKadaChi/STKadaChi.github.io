@@ -259,7 +259,7 @@
   @keyframes ldsafe{to{opacity:0;visibility:hidden}}
   .ld-top{flex:1;background:var(--yellow);transition:transform .75s cubic-bezier(.77,0,.18,1)}
   .ld-bot{height:104px;background:#fff;position:relative;overflow:hidden;
-          transition:transform .75s cubic-bezier(.77,0,.18,1) .08s}
+          transition:opacity .35s ease .3s}
   .ld-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--yellow);
            display:flex;align-items:center;justify-content:flex-end;overflow:hidden;white-space:nowrap}
   .ld-group{display:flex;align-items:center;gap:16px;padding:0 22px 0 24px;flex:none}
@@ -271,11 +271,7 @@
   .ld-hatch{position:absolute;right:24px;top:18px;width:120px;height:18px;
             background:repeating-linear-gradient(135deg,var(--yellow) 0 2px,transparent 2px 6px)}
   .loader.done .ld-top{transform:translateY(-100%)}
-  .loader.done .ld-bot{transform:translateY(100%)}
-
-  /* real yellow bar wipes in from the left after loading */
-  .yellowbar{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1) .25s}
-  body.loading .yellowbar{clip-path:inset(0 100% 0 0);transition:none}
+  .loader.done .ld-bot{opacity:0}
 
   @media (max-width:720px){
     .ld-bot{height:70px}
