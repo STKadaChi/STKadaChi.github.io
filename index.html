@@ -319,20 +319,37 @@
   Promise.all(jobs).then(function(){ ready = true; });
   setTimeout(function(){ ready = true; }, MAX);
 
-  function finish(){
+    function finish(){
     if(done) return; done = true;
     fill.style.width = '100%'; num.textContent = '100%';
     setTimeout(function(){
       var chev = document.querySelector('.ld-chev'),
-          grp  = document.querySelector('.ld-group');
-      var dx = 24 - chev.getBoundingClientRect().left;  // 24px = the real arrows' left margin
+          top  = document.querySelector('.ld-top'),
+          bot  = document.querySelector('.ld-bot'),
+          r    = chev.getBoundingClientRect(),
+          W    = window.innerWidth,
+          T    = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 1100,
+          t0   = performance.now();
+
+      // copy the arrows so they can ride the edge without being clipped
+      var clone = chev.cloneNode(true);
+      clone.style.cssText = 'position:fixed;margin:0;z-index:5;left:' + r.left + 'px;top:' + r.top + 'px';
+      L.appendChild(clone);
+      chev.style.visibility = 'hidden';
       num.style.opacity = 0;
-      grp.style.transform = 'translateX(' + dx + 'px)';
-      setTimeout(function(){
-        L.classList.add('done');
-        b.classList.remove('loading');
-        setTimeout(function(){ L.remove(); }, 1500);
-      }, 900);
+      top.style.transition = bot.style.transition = 'none';
+
+      function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
+      function step(now){
+        var s = Math.min((now - t0) / T, 1),
+            shift = -W * ease(s),
+            edge = W + shift;
+        top.style.transform = bot.style.transform = 'translateX(' + shift + 'px)';
+        clone.style.left = Math.max(24, Math.min(r.left, edge - 24 - r.width)) + 'px';
+        if(s < 1) requestAnimationFrame(step);
+        else { b.classList.remove('loading'); L.remove(); }
+      }
+      requestAnimationFrame(step);
     }, 450);
   }
   function tick(){
