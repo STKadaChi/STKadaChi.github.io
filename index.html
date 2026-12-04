@@ -264,7 +264,7 @@
            display:flex;align-items:center;justify-content:flex-end;overflow:hidden;white-space:nowrap}
   .ld-group{display:flex;align-items:center;gap:16px;padding:0 22px 0 24px;flex:none}
   .ld-chev{display:flex;gap:6px}
-  .ld-chev i{display:block;width:46px;height:52px;background:var(--ink);
+  .ld-chev i{display:block;width:64px;height:64px;background:var(--ink);
              clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,55% 50%)}
   .ld-num{font:900 64px/1 'Archivo',system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;
           font-variant-numeric:tabular-nums;min-width:3.3ch;text-align:left}
@@ -275,13 +275,16 @@
 
   @media (max-width:720px){
     .ld-bot{height:70px}
-    .ld-chev i{width:28px;height:34px}
-    .ld-num{font-size:40px}
+    .ld-chev i{width:40px;height:40px}
+    .ld-num{font-size:32px}
     .ld-hatch{width:70px;height:12px;top:12px;right:14px}
   }
   @media (prefers-reduced-motion:reduce){
     .ld-top,.ld-bot,.yellowbar{transition-duration:.01s;transition-delay:0s}
   }
+    .ld-group{transition:transform .85s cubic-bezier(.77,0,.18,1)}
+  .ld-num{transition:opacity .25s ease}
+  @media (prefers-reduced-motion:reduce){.ld-group{transition-duration:.01s}}
 </style>
 </head>
 <body data-tab="home">
@@ -320,10 +323,17 @@
     if(done) return; done = true;
     fill.style.width = '100%'; num.textContent = '100%';
     setTimeout(function(){
-      L.classList.add('done');
-      b.classList.remove('loading');
-      setTimeout(function(){ L.remove(); }, 1500);
-    }, 400);
+      var chev = document.querySelector('.ld-chev'),
+          grp  = document.querySelector('.ld-group');
+      var dx = 24 - chev.getBoundingClientRect().left;  // 24px = the real arrows' left margin
+      num.style.opacity = 0;
+      grp.style.transform = 'translateX(' + dx + 'px)';
+      setTimeout(function(){
+        L.classList.add('done');
+        b.classList.remove('loading');
+        setTimeout(function(){ L.remove(); }, 1500);
+      }, 900);
+    }, 450);
   }
   function tick(){
     if(done) return;
