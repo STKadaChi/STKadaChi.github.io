@@ -131,6 +131,17 @@
   body[data-tab="home"] .t-download, body[data-tab="home"] .t-links,
   body[data-tab="download"] .t-home, body[data-tab="download"] .t-links,
   body[data-tab="links"] .t-home, body[data-tab="links"] .t-download {display:none}
+   @keyframes tabfade{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:none}
+  }
+  body[data-tab="home"] .t-home,
+  body[data-tab="links"] .t-links,
+  body[data-tab="download"] .t-download{animation:tabfade .4s ease both}
+
+  @media (prefers-reduced-motion:reduce){
+    body[data-tab] .t-home, body[data-tab] .t-links, body[data-tab] .t-download{animation:none}
+  }
 </style>
 </head>
 <body data-tab="home">
