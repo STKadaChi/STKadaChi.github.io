@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STKadaChi</title>
-  <link rel="icon" type="image/jpeg" href="profile.jpg">
+<link rel="icon" type="image/jpeg" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -15,10 +15,11 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
        font-family:'Archivo',system-ui,sans-serif;font-weight:500;font-size:18px;line-height:1.5;
-       background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:5px 5px}
+       background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:5px 5px;
+       padding-bottom:130px;overflow-x:hidden}
   .mono,.label,.path,.meta,small,.row i,.row em,footer{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
 
-  .sheet{position:relative;max-width:980px;margin:0 auto;padding:22px 26px 30px}
+  .sheet{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:22px 26px 30px}
   .sheet::after{content:"06";position:absolute;right:0;top:140px;width:26px;height:230px;
        background:var(--yellow);font:700 11px 'JetBrains Mono',monospace;writing-mode:vertical-rl;
        text-align:center;padding-top:10px}
@@ -31,7 +32,6 @@
         place-items:center;font:700 13px 'JetBrains Mono',monospace}
   .meta{display:flex;justify-content:space-between;gap:16px;margin:22px 0 10px;font-size:12px}
   .meta b{font-size:26px;font-weight:700;margin-right:6px}
-  .meta .tag{border-bottom:1px solid var(--ink);align-self:flex-end}
 
   /* nav */
   nav{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
@@ -63,9 +63,7 @@
   /* home */
   .home{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:start}
   .photo{position:relative;margin:0;padding:10px;border:1px solid var(--ink);background:#fff}
-  .photo img{display:block;width:100%;height:270px;object-fit:cover;object-position:top;
-             transition:filter .25s}
-  .photo:hover img{filter:none}
+  .photo img{display:block;width:100%;height:270px;object-fit:cover;object-position:top}
   .photo figcaption{font:700 11px 'JetBrains Mono',monospace;margin-top:8px;letter-spacing:.1em}
   .photo::before,.photo::after{position:absolute;font:700 18px 'JetBrains Mono',monospace;line-height:1}
   .photo::before{content:"+";left:-8px;top:-10px}
@@ -117,7 +115,27 @@
   .barcode{height:22px;width:90px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
   footer .copy{background:var(--ink);color:#fff;padding:5px 12px;flex:1}
 
+  /* big word, bottom left */
+  .bigword{position:fixed;left:0;right:0;bottom:104px;height:.8em;z-index:0;pointer-events:none;
+           font-size:clamp(64px,15vw,240px);font-weight:900;letter-spacing:-.05em;line-height:.8;
+           text-transform:uppercase;color:rgba(20,20,20,.2);overflow-x:clip}
+  .bigword span{position:absolute;left:0;bottom:0;white-space:nowrap}
+  .bigword .in{animation:wordin .6s ease both}
+  .bigword .out{animation:wordout .4s cubic-bezier(.6,0,1,.4) both}
+  @keyframes wordin{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+  @keyframes wordout{to{opacity:0;transform:translateX(110vw)}}
+
+  /* yellow bar, bottom */
+  .yellowbar{position:fixed;left:0;right:0;bottom:0;height:104px;background:var(--yellow);z-index:2;
+             display:flex;align-items:center;pointer-events:none}
+  .yellowbar::after{content:"";position:absolute;right:24px;top:18px;width:120px;height:18px;
+             background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px)}
+  .chev{display:flex;gap:6px;margin-left:24px}
+  .chev i{display:block;width:64px;height:64px;background:var(--ink);
+          clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,55% 50%)}
+
   @media (max-width:720px){
+    body{padding-bottom:96px}
     .sheet{padding:14px}
     .sheet::after{display:none}
     .home{grid-template-columns:1fr}
@@ -125,13 +143,17 @@
     .stats{grid-template-columns:1fr}
     .row{grid-template-columns:34px 1fr 24px;font-size:19px}
     .row em{display:none}
+    .bigword{bottom:70px}
+    .yellowbar{height:70px}
+    .chev i{width:40px;height:40px}
   }
 
   /* tabs: only the chosen section shows */
   body[data-tab="home"] .t-download, body[data-tab="home"] .t-links,
   body[data-tab="download"] .t-home, body[data-tab="download"] .t-links,
   body[data-tab="links"] .t-home, body[data-tab="links"] .t-download {display:none}
-   @keyframes tabfade{
+
+  @keyframes tabfade{
     from{opacity:0;transform:translateY(12px)}
     to{opacity:1;transform:none}
   }
@@ -141,6 +163,7 @@
 
   @media (prefers-reduced-motion:reduce){
     body[data-tab] .t-home, body[data-tab] .t-links, body[data-tab] .t-download{animation:none}
+    .bigword .in,.bigword .out{animation:none}
   }
 </style>
 </head>
@@ -212,7 +235,23 @@
   </footer>
 </div>
 
+<div class="bigword" id="bigword" aria-hidden="true"></div>
+<div class="yellowbar" aria-hidden="true"><div class="chev"><i></i><i></i><i></i><i></i></div></div>
+
 <script>
+  var bw = document.getElementById('bigword');
+  function setWord(t){
+    var old = bw.lastElementChild;
+    if (old && old.textContent === t) return;
+    var s = document.createElement('span');
+    s.textContent = t;
+    s.className = 'in';
+    bw.appendChild(s);
+    if (old){
+      old.className = 'out';
+      setTimeout(function(){ old.remove(); }, 450);
+    }
+  }
   function showTab(){
     var t = location.hash.replace('#','');
     if(!['home','download','links'].includes(t)) t = 'home';
@@ -221,6 +260,7 @@
     document.querySelectorAll('.navbtn').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('href') === '#' + t);
     });
+    setWord(t);
   }
   var d = new Date();
   document.getElementById('day').textContent = String(d.getDate()).padStart(2,'0');
