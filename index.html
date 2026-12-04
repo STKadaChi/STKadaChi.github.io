@@ -6,78 +6,124 @@
 <title>STKadaChi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eeeef7; --card:#f4f4fb; --ink:#141414; --muted:#6b6b80;
-    --purple:#9a3cff; --green:#5cf04c; --yellow:#ffbe1a; --pink:#ff4f8b;
+    --paper:#ebebea; --ink:#141414; --mute:#8c8c92; --yellow:#fde910; --line:#c9c9cc;
   }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
-       font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:18px;
-       line-height:1.5;overflow-x:hidden}
-  body::before{content:"STK";position:fixed;left:-2vw;bottom:-7vw;font-size:34vw;font-weight:900;
-       color:#dcdce9;line-height:1;z-index:0;pointer-events:none}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:'Archivo',system-ui,sans-serif;font-weight:500;font-size:18px;line-height:1.5;
+       background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:5px 5px}
+  .mono,.label,.path,.meta,small,.row i,.row em,footer{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
 
-  .app{position:relative;z-index:1;max-width:980px;margin:22px auto;padding:30px;
-       background:#fff;border-radius:38px;box-shadow:0 12px 44px rgba(60,40,120,.14);overflow:hidden}
-  .app::before{content:"";position:absolute;right:-70px;top:-60px;width:360px;height:360px;
-       background:var(--yellow);border-radius:38% 62% 55% 45%;z-index:0}
-  .app > *{position:relative;z-index:1}
+  .sheet{position:relative;max-width:980px;margin:0 auto;padding:22px 26px 30px}
+  .sheet::after{content:"06";position:absolute;right:0;top:140px;width:26px;height:230px;
+       background:var(--yellow);font:700 11px 'JetBrains Mono',monospace;writing-mode:vertical-rl;
+       text-align:center;padding-top:10px}
 
-  h1.title{margin:0;font-size:clamp(46px,10vw,104px);font-weight:900;line-height:.95;letter-spacing:-2px}
+  /* top bar */
+  .topbar{display:flex;gap:10px;align-items:center}
+  .path{flex:1;border:1px solid #888;background:#f4f4f3;padding:6px 12px;font-size:12px;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ring{width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:grid;
+        place-items:center;font:700 13px 'JetBrains Mono',monospace}
+  .meta{display:flex;justify-content:space-between;gap:16px;margin:22px 0 10px;font-size:12px}
+  .meta b{font-size:26px;font-weight:700;margin-right:6px}
+  .meta .tag{border-bottom:1px solid var(--ink);align-self:flex-end}
 
-  nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 28px;flex-wrap:wrap}
-  .tabs{display:flex;gap:12px}
+  /* nav */
+  nav{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+  .tabs{display:flex;gap:10px}
+  .tab{display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--ink);
+       background:transparent;color:var(--ink);text-decoration:none;font-weight:800;
+       letter-spacing:.04em;text-transform:uppercase;font-size:15px;transition:background .15s}
+  .tab small{font-size:11px;color:var(--mute)}
+  .tab:hover,.tab.active{background:var(--yellow)}
+  .tab.active small{color:var(--ink)}
+  .dl-btn{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--ink);color:#fff;
+          text-decoration:none;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:15px;
+          transition:background .15s,color .15s}
+  .dl-btn b{color:var(--yellow);font-size:18px}
+  .dl-btn:hover,.dl-btn.active{background:var(--yellow);color:var(--ink)}
+  .dl-btn:hover b,.dl-btn.active b{color:var(--ink)}
 
-  .slant{display:inline-block;padding:10px 28px;border:2px solid var(--pink);border-radius:16px;
-         background:#fff;color:var(--ink);text-decoration:none;font-weight:700;
-         transform:skewX(-10deg);transition:background .15s}
-  .slant > span{display:block;transform:skewX(10deg)}
-  .slant:hover,.slant.active{background:var(--green)}
+  /* hero */
+  .hero{margin:16px 0 8px;font-size:clamp(54px,14vw,150px);font-weight:900;letter-spacing:-.055em;
+        line-height:.92;text-transform:lowercase}
+  .hl{background:var(--yellow);padding:0 .06em;margin-right:.02em}
+  .deco{display:flex;align-items:center;gap:8px;margin:0 0 26px}
+  .deco .bar{height:12px;width:150px;background:var(--yellow)}
+  .hatch{height:16px;width:80px;background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px)}
+  .check{height:16px;width:48px;background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/8px 8px}
 
-  .pill{display:inline-block;padding:12px 32px;border-radius:999px;background:var(--purple);
-        color:#fff;border:3px solid var(--purple);text-decoration:none;font-weight:700;
-        font-size:19px;text-align:center;box-shadow:0 8px 22px rgba(154,60,255,.45);
-        transition:transform .15s}
-  .pill:hover{transform:translateY(-2px)}
-  .pill.active{box-shadow:0 0 0 4px var(--green),0 8px 22px rgba(154,60,255,.45)}
-  .pill.outline{background:#fff;color:var(--purple);box-shadow:none}
+  .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
 
   /* home */
-  .home{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
-  .avatar{display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:top;
-          border:5px solid var(--green);
-          box-shadow:0 0 0 4px rgba(92,240,76,.3),0 0 30px rgba(92,240,76,.75)}
-  .nametag{display:inline-flex;align-items:center;gap:10px;margin:-16px 0 16px 70px;padding:12px 26px;
-           background:var(--ink);color:#fff;border-radius:999px;font-weight:700;font-size:22px;
-           transform:rotate(-4deg)}
-  .card{background:var(--card);border-radius:26px;padding:22px 24px}
-  .card p{margin:0 0 12px}
-  .card p:last-child{margin-bottom:0}
-  .lead{font-weight:700;font-size:22px}
-  .warn{display:inline-block;background:var(--yellow);padding:4px 16px;border-radius:999px;font-weight:700}
+  .home{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:start}
+  .photo{position:relative;margin:0;padding:10px;border:1px solid var(--ink);background:#fff}
+  .photo img{display:block;width:100%;height:270px;object-fit:cover;object-position:top;
+             filter:grayscale(1) contrast(1.05);transition:filter .25s}
+  .photo:hover img{filter:none}
+  .photo figcaption{font:700 11px 'JetBrains Mono',monospace;margin-top:8px;letter-spacing:.1em}
+  .photo::before,.photo::after{position:absolute;font:700 18px 'JetBrains Mono',monospace;line-height:1}
+  .photo::before{content:"+";left:-8px;top:-10px}
+  .photo::after{content:"+";right:-8px;bottom:-10px}
+  .big{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+  .bio p{margin:0 0 12px}
+  .adult{display:inline-block;background:var(--ink);color:var(--yellow);padding:5px 14px;
+         font:700 13px 'JetBrains Mono',monospace;letter-spacing:.1em}
 
-  .greencard{background:var(--green);border-radius:30px;padding:22px}
-  .greencard h2{margin:0;font-size:30px;font-weight:900}
-  .rows{background:#fff;border-radius:20px;padding:6px 18px;margin-top:14px}
-  .rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ececf4}
-  .rows div:last-child{border-bottom:0}
-  .rows b{font-weight:900}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .stat{position:relative;padding:14px 16px 16px;border-top:3px solid var(--ink);min-height:128px}
+  .stat .num{display:block;font-size:64px;font-weight:900;color:#d3d3d6;line-height:1;letter-spacing:-.04em}
+  .stat b{display:block;margin-top:6px;font-weight:800}
+  .stat small{color:var(--mute);font-size:12px}
+  .stat.hot{background:var(--yellow);border-top-color:var(--yellow)}
+  .stat.hot .num{color:rgba(0,0,0,.18)}
+  .stat.hot small{color:var(--ink)}
 
-  /* links + download */
-  h2.sec{margin:0 0 18px;font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:-1px}
-  .linklist .slant{display:block;margin:14px 0;padding:16px 28px}
-  .linklist small{color:var(--muted);font-size:16px;margin-left:8px}
-  .dl{max-width:480px}
-  .dl .pill{display:block;margin:14px 0}
+  /* section titles */
+  .sec{margin:0 0 20px;font-size:clamp(40px,9vw,92px);font-weight:900;letter-spacing:-.05em;
+       line-height:.92;text-transform:lowercase}
 
-  footer{margin-top:28px;color:var(--muted);font-size:14px}
+  /* links */
+  .row{display:grid;grid-template-columns:48px 1fr auto 30px;gap:12px;align-items:center;
+       padding:16px 14px;border-top:2px solid var(--ink);color:var(--ink);text-decoration:none;
+       font-weight:800;font-size:22px;transition:background .15s,padding-left .15s}
+  .row:last-of-type{border-bottom:2px solid var(--ink)}
+  .row i{font-style:normal;font-size:12px;color:var(--mute)}
+  .row em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}
+  .row u{text-decoration:none;font-size:22px}
+  .row:hover{background:var(--yellow);padding-left:24px}
+  .row:hover i,.row:hover em{color:var(--ink)}
 
-  @media (max-width:700px){
-    .app{margin:10px;padding:20px;border-radius:28px}
+  /* download */
+  .dl{max-width:560px}
+  .panel{border-left:10px solid var(--yellow);background:#f7f7f6;padding:16px 20px;margin-bottom:18px}
+  .panel p{margin:0}
+  .blk{display:flex;justify-content:space-between;align-items:center;margin:12px 0;padding:16px 20px;
+       background:var(--ink);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.04em;
+       text-transform:uppercase;border:2px solid var(--ink);transition:background .15s,color .15s}
+  .blk b{color:var(--yellow);font-size:22px}
+  .blk:hover{background:var(--yellow);color:var(--ink)}
+  .blk:hover b{color:var(--ink)}
+  .blk.ghost{background:transparent;color:var(--ink)}
+  .blk.ghost b{color:var(--ink)}
+  .blk.ghost:hover{background:var(--yellow)}
+
+  footer{display:flex;align-items:center;gap:14px;margin-top:40px;font-size:12px;color:var(--mute)}
+  .barcode{height:22px;width:90px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+  footer .copy{background:var(--ink);color:#fff;padding:5px 12px;flex:1}
+
+  @media (max-width:720px){
+    .sheet{padding:14px}
+    .sheet::after{display:none}
     .home{grid-template-columns:1fr}
-    .nametag{margin-left:40px}
+    .photo{max-width:260px}
+    .stats{grid-template-columns:1fr}
+    .row{grid-template-columns:34px 1fr 24px;font-size:19px}
+    .row em{display:none}
   }
 
   /* tabs: only the chosen section shows */
@@ -87,58 +133,72 @@
 </style>
 </head>
 <body data-tab="home">
-<div class="app">
+<div class="sheet">
 
-  <h1 class="title">STKadaChi</h1>
+  <div class="topbar">
+    <div class="path">&#9642; &rsaquo; STKadaChi / database / <span id="where">home</span>_</div>
+    <div class="ring">&#10005;</div>
+  </div>
+
+  <div class="meta">
+    <div><b id="day">01</b><span id="mon">MON YEAR</span></div>
+    <div class="tag">#STKadaChi</div>
+    <div>18+ // ADULTS ONLY</div>
+  </div>
 
   <nav>
     <div class="tabs">
-      <a class="slant navbtn active" href="#home"><span>Home</span></a>
-      <a class="slant navbtn" href="#links"><span>Links</span></a>
+      <a class="tab navbtn active" href="#home"><small>01</small>Home</a>
+      <a class="tab navbtn" href="#links"><small>02</small>Links</a>
     </div>
-    <a class="pill navbtn" href="#download">Download</a>
+    <a class="dl-btn navbtn" href="#download">Download <b>&#8599;</b></a>
   </nav>
 
-  <section class="home t-home">
-    <div>
-      <img class="avatar" src="profile.jpg" alt="STKadaChi profile picture">
-      <div class="nametag">STKadaChi <span>&#9662;</span></div>
-      <div class="card">
-        <p class="lead">Extremely introvert</p>
+  <h1 class="hero"><span class="hl">stk</span>adachi.</h1>
+  <div class="deco"><span class="bar"></span><span class="hatch"></span><span class="check"></span></div>
+
+  <section class="t-home">
+    <div class="home">
+      <figure class="photo">
+        <img src="profile.jpg" alt="STKadaChi profile picture">
+        <figcaption>[ PROFILE ]</figcaption>
+      </figure>
+      <div class="bio">
+        <p class="label">// about</p>
+        <p class="big">Extremely introvert | Not AI</p>
         <p>I do 18+ stuff ツ Passionate about scenery and lighting.</p>
-        <p class="warn">18+ content. Adults only.</p>
+        <p class="adult">18+ ADULTS ONLY</p>
       </div>
     </div>
-    <div class="greencard">
-      <h2>Profile</h2>
-      <div class="rows">
-        <div><span>Content</span><b>18+</b></div>
-        <div><span>Focus</span><b>Scenery &amp; lighting</b></div>
-        <div><span>AI</span><b>None</b></div>
-      </div>
+    <div class="stats">
+      <div class="stat"><span class="num">00</span><b>Content</b><small>18+</small></div>
+      <div class="stat"><span class="num">01</span><b>Focus</b><small>Scenery &amp; lighting</small></div>
+      <div class="stat hot"><span class="num">1A</span><b>AI</b><small>None</small></div>
     </div>
   </section>
 
   <section class="t-links">
-    <h2 class="sec">Links</h2>
-    <div class="linklist">
-      <a class="slant" href="https://www.patreon.com/STKadaChi"><span>Patreon <small>/STKadaChi</small></span></a>
-      <a class="slant" href="https://x.com/STK4daChi"><span>Twitter / X <small>@STK4daChi</small></span></a>
-      <a class="slant" href="https://www.youtube.com/@STKadaChi"><span>Youtube <small>STKadaChi</small></span></a>
-      <a class="slant" href="https://www.pixiv.net/en/users/15863879"><span>Pixiv <small>STKadaChi</small></span></a>
-    </div>
+    <h2 class="sec">links.</h2>
+    <a class="row" href="https://www.patreon.com/STKadaChi"><i>01</i><span>Patreon</span><em>/STKadaChi</em><u>&#8599;</u></a>
+    <a class="row" href="https://x.com/STK4daChi"><i>02</i><span>Twitter / X</span><em>@STK4daChi</em><u>&#8599;</u></a>
+    <a class="row" href="https://www.youtube.com/@STKadaChi"><i>03</i><span>Youtube</span><em>STKadaChi</em><u>&#8599;</u></a>
+    <a class="row" href="https://www.pixiv.net/en/users/15863879"><i>04</i><span>Pixiv</span><em>STKadaChi</em><u>&#8599;</u></a>
   </section>
 
   <section class="t-download dl">
-    <h2 class="sec">Patron Downloads</h2>
-    <div class="card">
+    <h2 class="sec">patron<br>downloads.</h2>
+    <div class="panel">
+      <p class="label">// access</p>
       <p>Coffee and Meal patrons can log in with Patreon to get their downloads.</p>
     </div>
-    <a class="pill" href="https://round-bush-2152.kamisatocollei.workers.dev/login">Login with Patreon</a>
-    <a class="pill outline" href="https://www.patreon.com/STKadaChi">Become a patron</a>
+    <a class="blk" href="https://round-bush-2152.kamisatocollei.workers.dev/login">Login with Patreon <b>&#8599;</b></a>
+    <a class="blk ghost" href="https://www.patreon.com/STKadaChi">Become a patron <b>&#8599;</b></a>
   </section>
 
-  <footer>&copy; STKadaChi</footer>
+  <footer>
+    <span class="barcode"></span>
+    <span class="copy">&copy; STKadaChi</span>
+  </footer>
 </div>
 
 <script>
@@ -146,10 +206,15 @@
     var t = location.hash.replace('#','');
     if(!['home','download','links'].includes(t)) t = 'home';
     document.body.setAttribute('data-tab', t);
+    document.getElementById('where').textContent = t;
     document.querySelectorAll('.navbtn').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('href') === '#' + t);
     });
   }
+  var d = new Date();
+  document.getElementById('day').textContent = String(d.getDate()).padStart(2,'0');
+  document.getElementById('mon').textContent =
+    d.toLocaleString('en',{month:'short'}).toUpperCase() + ' ' + d.getFullYear();
   window.addEventListener('hashchange', showTab);
   showTab();
 </script>
