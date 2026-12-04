@@ -91,5 +91,17 @@
 
   <footer>&copy; STKadaChi</footer>
 </div>
+  <script>
+  function showTab(){
+    var t = location.hash.replace('#','');
+    if(!['home','download','links'].includes(t)) t = 'home';
+    document.body.setAttribute('data-tab', t);
+    document.querySelectorAll('.navbtn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('href') === '#' + t);
+    });
+  }
+  window.addEventListener('hashchange', showTab);
+  showTab();
+</script>
 </body>
 </html>
