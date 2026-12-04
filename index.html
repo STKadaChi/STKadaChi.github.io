@@ -230,6 +230,16 @@
   @media (prefers-reduced-motion:reduce){
     .side,.blink,.globe .m1,.globe .m2,.rings ellipse{animation:none}
   }
+    @keyframes ringpulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}
+  @media (min-width:1320px){
+    .s-row.rev{height:150px;align-items:center;margin-bottom:14px}
+    .rings{flex:none;width:auto;max-width:none;height:130px}
+    .rings svg{height:130px;width:auto}
+    .rings ellipse{animation-name:ringpulse}
+    .dots{margin-top:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rings ellipse{animation:none}
 </style>
 </head>
 <body data-tab="home">
