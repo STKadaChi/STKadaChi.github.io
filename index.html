@@ -51,6 +51,11 @@
   body[data-tab="home"] .t-download, body[data-tab="home"] .t-links,
   body[data-tab="download"] .t-home, body[data-tab="download"] .t-links,
   body[data-tab="links"] .t-home, body[data-tab="links"] .t-download {display:none}
+   .profile{display:flex;gap:20px;align-items:flex-start}
+  .avatar{width:140px;height:140px;object-fit:cover;border:3px solid var(--line);flex-shrink:0}
+  @media (max-width:560px){
+    .profile{flex-direction:column;align-items:center;text-align:center}
+  }
 </style>
 </head>
 <body data-tab="home">
@@ -65,10 +70,15 @@
   </nav>
 
   <section class="panel t-home">
-    <h1>STKadaChi</h1>
-    <p class="quote">Extremely introvert | Not AI</p>
-    <p>I do 18+ stuff ツ Passionate about scenery and lighting.</p>
-    <p><strong>18+ content. Adults only.</strong></p>
+    <div class="profile">
+      <img class="avatar" src="profile.png" alt="STKadaChi profile picture">
+      <div>
+        <h1>STKadaChi</h1>
+        <p class="quote">Extremely introvert | Not AI</p>
+        <p>I do 18+ stuff ツ Passionate about scenery and lighting.</p>
+        <p><strong>18+ content. Adults only.</strong></p>
+      </div>
+    </div>
   </section>
 
   <div class="banner t-download">Patron Downloads</div>
