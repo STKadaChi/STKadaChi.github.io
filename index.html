@@ -50,9 +50,12 @@
   .links a:hover{border-color:var(--teal)}
   .links span{color:var(--muted)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+    body[data-tab="home"] .t-download, body[data-tab="home"] .t-links,
+  body[data-tab="download"] .t-home, body[data-tab="download"] .t-links,
+  body[data-tab="links"] .t-home, body[data-tab="links"] .t-download {display:none}
 </style>
 </head>
-<body>
+<body data-tab="home">
 <div class="wrap">
 
   <nav>
@@ -60,26 +63,26 @@
       <a class="navbtn active" href="#home"><i>&#8962;</i>home</a>
       <a class="navbtn" href="#links"><i>&#10022;</i>links</a>
     </div>
-    <a class="navbtn" href="https://round-bush-2152.kamisatocollei.workers.dev/login">
+    <a class="navbtn" href="#download">
       <i>&#8595;</i>download</a>
   </nav>
 
-  <section class="panel" id="home">
+  	<section class="panel t-home">
     <h1>STKadaChi</h1>
     <p class="quote">Extremely introvert | Not AI</p>
     <p>I do 18+ stuff ツ Passionate about scenery and lighting.</p>
     <p><strong>18+ content. Adults only.</strong></p>
   </section>
 
-  <div class="banner">Patron Downloads</div>
-  <section class="panel">
+  <div class="banner t-download">Patron Downloads</div>
+  <section class="panel t-download">
     <p>Coffee and Meal patrons can log in with Patreon to get their downloads.</p>
     <a class="btn" href="https://round-bush-2152.kamisatocollei.workers.dev/login">Login with Patreon</a>
     <a class="btn alt" href="https://www.patreon.com/STKadaChi">Become a patron</a>
   </section>
 
-  <div class="banner" id="links">Links</div>
-  <section class="panel links">
+ <div class="banner t-links">Links</div>
+ <section class="panel links t-links">
     <a href="https://www.patreon.com/STKadaChi">Patreon <span>/STKadaChi</span></a>
     <a href="https://x.com/STK4daChi">Twitter / X <span>@STK4daChi</span></a>
     <a href="https://www.youtube.com/@STKadaChi">Youtube <span>STKadaChi</span></a>
