@@ -240,7 +240,8 @@
   }
   @media (prefers-reduced-motion:reduce){
     .rings ellipse{animation:none}
-      @keyframes numflick{0%{opacity:0}30%{opacity:1}45%{opacity:.2}100%{opacity:1}}
+  }
+  @keyframes numflick{0%{opacity:0}30%{opacity:1}45%{opacity:.2}100%{opacity:1}}
   #brknum{display:inline-block;animation:numflick .5s steps(1) both}
       :root{
     --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.011' numOctaves='5' seed='11'/%3E%3CfeColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='1000' height='600' filter='url(%23n)'/%3E%3C/svg%3E");
