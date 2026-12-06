@@ -309,6 +309,9 @@
     box-shadow:.3em 0 0 currentColor;
   }
     .bigword span::before{height:.68em}
+    body:not([data-tab="archive"]) .t-archive{display:none}
+  body[data-tab="archive"] .t-home, body[data-tab="archive"] .t-links, body[data-tab="archive"] .t-download{display:none}
+  body[data-tab="archive"] .t-archive{animation:tabfade .4s ease both}
 </style>
 </head>
 <body data-tab="home">
@@ -406,6 +409,7 @@
     <div class="tabs">
       <a class="tab navbtn active" href="#home"><small>01</small>Home</a>
       <a class="tab navbtn" href="#links"><small>02</small>Links</a>
+      <a class="tab navbtn" href="#archive"><small>03</small>Archive</a>
     </div>
     <a class="dl-btn navbtn" href="#download">Download <b>&#8599;</b></a>
   </nav>
@@ -441,6 +445,14 @@
     <a class="row" href="https://www.pixiv.net/en/users/15863879"><i>04</i><span>Pixiv</span><em>STKadaChi</em><u>&#8599;</u></a>
   </section>
 
+    <section class="t-archive dl">
+    <h2 class="sec">archive.</h2>
+    <div class="panel">
+      <p class="label">// about the archive</p>
+      <p>A collection of my past work, kept together in one place. Older pieces are gathered here for patrons, so you can catch up on anything you missed.</p>
+    </div>
+    <a class="blk" href="#download">Go to downloads <b>&#8599;</b></a>
+  </section>
   <section class="t-download dl">
     <h2 class="sec">patron<br>downloads.</h2>
     <div class="panel">
@@ -549,7 +561,7 @@
   }
   function showTab(){
     var t = location.hash.replace('#','');
-    if(!['home','download','links'].includes(t)) t = 'home';
+    if(!['home','download','links','archive'].includes(t)) t = 'home';
     document.body.setAttribute('data-tab', t);
     document.getElementById('where').textContent = t;
     document.querySelectorAll('.navbtn').forEach(function(b){
@@ -566,8 +578,8 @@
 </script>
   <script>
   (function(){
-    var jp  = {home:'ホーム', links:'リンク', download:'ダウンロード'};
-    var num = {home:'001', links:'002', download:'003'};
+        var jp  = {home:'ホーム', links:'リンク', download:'ダウンロード', archive:'アーカイブ'};
+    var num = {home:'001', links:'002', download:'003', archive:'004'};
     var jpEl = document.getElementById('jp'), numEl = document.getElementById('brknum');
     function s(){
       var t = location.hash.replace('#','');
